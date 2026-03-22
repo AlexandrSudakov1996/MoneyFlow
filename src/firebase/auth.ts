@@ -1,5 +1,7 @@
 import {
+  createUserWithEmailAndPassword,
   GoogleAuthProvider,
+  signInWithEmailAndPassword,
   signInWithPopup,
   signInWithRedirect,
   signOut
@@ -27,6 +29,22 @@ export async function loginWithGoogle() {
   }
 
   await signInWithPopup(auth, provider);
+}
+
+export async function registerWithEmail(email: string, password: string) {
+  if (!auth) {
+    throw new Error("Firebase не настроен");
+  }
+
+  await createUserWithEmailAndPassword(auth, email, password);
+}
+
+export async function loginWithEmail(email: string, password: string) {
+  if (!auth) {
+    throw new Error("Firebase не настроен");
+  }
+
+  await signInWithEmailAndPassword(auth, email, password);
 }
 
 export async function logout() {
